@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PREDICT — Luta Estratégica</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand-mark">⚔</div>
+    <div><h1>PREDICT</h1><p>Luta estratégica · Leia o adversário. Preveja o movimento.</p></div>
+    <span class="online-tag">● ONLINE</span>
+  </header>
+
+  <main>
+    <section id="entry" class="panel entry">
+      <div class="eyebrow">ARENA MULTIPLAYER</div>
+      <h2>Entre na arena.</h2>
+      <p class="muted">Crie uma sala ou entre na sala de um amigo usando o código.</p>
+      <label>Seu nome</label>
+      <input id="playerName" maxlength="18" placeholder="Digite seu nome" value="Lutador">
+      <div class="entry-actions">
+        <button id="createBtn" class="primary">Criar sala (HOST)</button>
+        <div class="join-line">
+          <input id="roomCode" maxlength="6" placeholder="CÓDIGO">
+          <button id="joinBtn" class="secondary">Entrar</button>
+        </div>
+      </div>
+      <div id="entryError" class="error"></div>
+    </section>
+
+    <section id="lobby" class="panel hidden">
+      <div class="lobby-head">
+        <div><div class="eyebrow">SALA PRIVADA</div><h2>Convide seu adversário</h2></div>
+        <div class="room-code-wrap"><small>CÓDIGO DA SALA</small><strong id="roomCodeDisplay">------</strong><button id="copyCode" class="tiny">Copiar</button></div>
+      </div>
+      <p class="muted">Compartilhe esse código com seu amigo. A partida começa quando os dois escolherem um lutador.</p>
+      <div class="players">
+        <div class="player-slot"><span class="slot-label">JOGADOR 1 · HOST</span><strong id="p0Name">Aguardando...</strong><span id="p0Character" class="muted">Escolha um personagem</span></div>
+        <div class="versus">VS</div>
+        <div class="player-slot"><span class="slot-label">JOGADOR 2</span><strong id="p1Name">Aguardando amigo...</strong><span id="p1Character" class="muted">Ainda não entrou</span></div>
+      </div>
+      <h3>Escolha seu lutador</h3>
+      <div id="characterGrid" class="character-grid">
+        <button class="fighter-card" data-character="raio"><div class="portrait blue"><span>⚡</span></div><b>RAIO</b><small>Ágil e equilibrado</small></button>
+        <button class="fighter-card" data-character="brutus"><div class="portrait red"><span>✊</span></div><b>BRUTUS</b><small>Forte e resistente</small></button>
+        <button class="fighter-card" data-character="sombra"><div class="portrait green"><span>影</span></div><b>SOMBRA</b><small>Leve e imprevisível</small></button>
+        <button class="fighter-card" data-character="luna"><div class="portrait purple"><span>✦</span></div><b>LUNA</b><small>Técnica e veloz</small></button>
+      </div>
+      <button id="startBtn" class="primary start-btn" disabled>Iniciar partida</button>
+      <div id="lobbyStatus" class="muted center">Escolha seu personagem.</div>
+    </section>
+
+    <section id="game" class="hidden">
+      <div class="hud">
+        <div class="health-card"><div class="health-top"><b id="gameP0">JOGADOR 1</b><span id="hp0Text">10 / 10</span></div><div class="health-track"><div id="hp0" class="health-fill blue-fill"></div></div></div>
+        <div class="round-pill">TURNO <b id="turn">1</b><small>/ 10</small></div>
+        <div class="health-card right"><div class="health-top"><b id="gameP1">JOGADOR 2</b><span id="hp1Text">10 / 10</span></div><div class="health-track"><div id="hp1" class="health-fill red-fill"></div></div></div>
+      </div>
+
+      <div class="arena">
+        <div class="arena-sky"></div><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div>
+        <div class="stage-floor"></div>
+        <div class="fighter fighter-left" id="fighter0"><div class="shadow"></div><canvas width="180" height="190"></canvas><span id="fighter0Name">RAIO</span></div>
+        <div class="fighter fighter-right" id="fighter1"><div class="shadow"></div><canvas width="180" height="190"></canvas><span id="fighter1Name">BRUTUS</span></div>
+        <div id="versusFlash" class="versus-flash">VS</div>
+        <div id="arenaMessage" class="arena-message">Aguardando jogadores...</div>
+      </div>
+
+      <div class="turn-panel">
+        <div class="turn-info"><span id="roleBadge" class="role-badge">SUA VEZ</span><h2 id="turnTitle">Escolha seu movimento</h2><p id="turnDescription" class="muted">Sua escolha fica escondida até os dois confirmarem.</p></div>
+        <div id="moveControls" class="move-controls">
+          <button class="move-btn" data-move="cima"><span>⬆</span><b>CIMA</b></button>
+          <button class="move-btn" data-move="baixo"><span>⬇</span><b>BAIXO</b></button>
+          <button class="move-btn" data-move="frente"><span>➜</span><b>FRENTE</b></button>
+        </div>
+        <div id="waiting" class="waiting hidden"><div class="spinner"></div><b>Movimento confirmado!</b><span>Aguardando o adversário...</span></div>
+      </div>
+      <div class="battle-log" id="battleLog">As escolhas são secretas. Boa luta!</div>
+      <button id="backLobby" class="text-button">Sair da visualização da partida</button>
+    </section>
+  </main>
+  <footer>PREDICT · LUTA ESTRATÉGICA</footer>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

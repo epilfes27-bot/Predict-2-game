@@ -1,0 +1,14 @@
+{
+  "name": "predict-luta-estrategica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PREDICT — jogo de luta estratégica online com escolhas secretas e salas por código",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
